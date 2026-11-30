@@ -1,0 +1,6 @@
+# Lab 13, task 4: the same perf run on virtual threads.  --spring.profiles.active=dev,perf,vt
+# (the handout adds the property to the perf profile; a separate profile switches it without editing files)
+spring:
+  threads:
+    virtual:
+      enabled: true

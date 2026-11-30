@@ -1,0 +1,17 @@
+# Lab 13, task 4. Run together with dev:  --spring.profiles.active=dev,perf
+# A deliberately small Tomcat pool (variant 7: 25 threads) so the ceiling is easy to see.
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 25
+    accept-count: 1000        # queue waiting connections instead of refusing them at concurrency 200
+
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    kz.iitu: WARN
+    org.hibernate.SQL: WARN
