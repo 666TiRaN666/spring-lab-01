@@ -13,7 +13,7 @@ import java.util.Set;
  */
 public class FlywayOwnedTables implements SchemaFilterProvider {
     private static final Set<String> OWNED = Set.of("accounts", "audit_log", "flyway_schema_history",
-            "app_user", "user_role", "persistent_logins");
+            "app_user", "user_role", "persistent_logins", "tasks");
 
     private static final SchemaFilter SKIP_OWNED = new SchemaFilter() {
         @Override public boolean includeNamespace(Namespace namespace) { return true; }

@@ -35,7 +35,7 @@ public class ResourceServerConfiguration {
         var entryPoint = new BearerTokenAuthenticationEntryPoint();
         var deniedHandler = new BearerTokenAccessDeniedHandler();
         http
-            .securityMatcher("/api/lab11/**", "/.well-known/oauth-protected-resource/**")
+            .securityMatcher("/api/lab11/**", "/api/tasks/**", "/.well-known/oauth-protected-resource/**")
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/.well-known/oauth-protected-resource/**").permitAll()
                 // scope = what the client was allowed to ask for; RBAC and ABAC run afterwards in InvoiceAccessService
@@ -44,6 +44,11 @@ public class ResourceServerConfiguration {
                 .requestMatchers(HttpMethod.PUT, "/api/lab11/invoices/**").hasAuthority("SCOPE_invoices:update")
                 .requestMatchers(HttpMethod.GET, "/api/lab11/reports").hasAuthority("SCOPE_reports:read")
                 .requestMatchers(HttpMethod.POST, "/api/lab11/users").hasAuthority("SCOPE_users:manage")
+                // lab 12: the task API under test
+                .requestMatchers(HttpMethod.GET, "/api/tasks/**").hasAuthority("SCOPE_tasks:read")
+                .requestMatchers(HttpMethod.POST, "/api/tasks/**").hasAuthority("SCOPE_tasks:write")
+                .requestMatchers(HttpMethod.PATCH, "/api/tasks/**").hasAuthority("SCOPE_tasks:write")
+                .requestMatchers(HttpMethod.DELETE, "/api/tasks/**").hasAuthority("SCOPE_tasks:write")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(rs -> rs
                 .jwt(jwt -> jwt.decoder(decoder))
@@ -52,7 +57,8 @@ public class ResourceServerConfiguration {
                         .authorizationServer(TokenSettings.ISSUER)
                         .resourceName("University finance API (lab 11)")
                         .tlsClientCertificateBoundAccessTokens(false)   // tokens are not bound to a client certificate here
-                        .scope("invoices:read").scope("invoices:update").scope("reports:read").scope("users:manage")))
+                        .scope("invoices:read").scope("invoices:update").scope("reports:read").scope("users:manage")
+                        .scope("tasks:read").scope("tasks:write")))
                 // record rejected tokens and missing scopes too — without the bearer token itself
                 .authenticationEntryPoint((request, response, ex) -> {
                     audit.record("anonymous", request.getMethod() + " " + request.getRequestURI(),
