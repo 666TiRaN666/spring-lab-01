@@ -17,6 +17,25 @@ spring:
     baseline-version: 0
   application:
     name: spring-lab-01
+  # Lab 13, variant 7: ReviewService.forBook cached in Caffeine
+  cache:
+    cache-names: reviews
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m,recordStats
+  task:
+    execution:                     # the executor behind @Async
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:                    # the scheduler behind @Scheduled
+      thread-name-prefix: sched-
+
+lab13:
+  digest:
+    cron: "0 0 9 * * MON"          # variant 7: weekly digest, Monday 09:00
+    zone: Asia/Almaty
 
 server:
   port: 8080
@@ -43,4 +62,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches,metrics,scheduledtasks

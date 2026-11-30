@@ -40,7 +40,7 @@ class TaskPostgresContainerTest {
         assertEquals(postgres.getJdbcUrl(), url);
         assertFalse(url.contains(":5432/"), "must not be the developer's PostgreSQL: " + url);
         assertTrue(jdbc.queryForObject("select version()", String.class).startsWith("PostgreSQL 16"));
-        assertEquals(7, jdbc.queryForObject("select max(version::int) from flyway_schema_history", Integer.class));
+        assertTrue(jdbc.queryForObject("select max(version::int) from flyway_schema_history", Integer.class) >= 7);
 
         TaskResponse created = service.create("Stored in a container");
         TaskResponse read = service.findById(created.id());

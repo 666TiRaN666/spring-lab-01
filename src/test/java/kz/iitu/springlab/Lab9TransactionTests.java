@@ -124,7 +124,7 @@ class Lab9TransactionTests {
         List<String> versions = experiments.migrations().stream()
                 .filter(m -> m.get("version") != null && !"0".equals(m.get("version")))
                 .map(m -> (String) m.get("version")).toList();
-        assertEquals(List.of("1", "2", "3", "4", "5", "6", "7"), versions);   // V5, V6 lab 10; V7 lab 12
+        assertEquals(List.of("1", "2", "3", "4", "5", "6", "7", "8"), versions);   // V5, V6 lab 10; V7 lab 12; V8 lab 13
         assertTrue(experiments.migrations().stream().allMatch(m -> Boolean.TRUE.equals(m.get("success"))));
     }
 }
